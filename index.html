@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Blessed Birthday | Diksha</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Allura&family=Playfair+Display:wght@800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #06090f;
+            --accent: #d4af37;
+            --glass: rgba(255, 255, 255, 0.04);
+            --border: rgba(212, 175, 55, 0.2);
+            --cake-body: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        .glow-bg {
+            position: fixed;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.07) 0%, transparent 70%);
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            filter: blur(80px);
+        }
+
+        /* ================= HERO SECTION ================= */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hbd-text {
+            font-family: 'Allura', cursive;
+            font-size: clamp(3.5rem, 12vw, 5rem);
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .name-banner {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 8vw, 3.8rem);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #fff, var(--accent), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 60px;
+        }
+
+        /* ================= TWO-TIER ANIMATED CAKE ================= */
+        .cake-stage {
+            position: relative;
+            width: 220px;
+            height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            cursor: pointer;
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        .tier-top {
+            width: 100px;
+            height: 60px;
+            background: var(--cake-body);
+            border-radius: 12px 12px 4px 4px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tier-bottom {
+            width: 160px;
+            height: 80px;
+            background: var(--cake-body);
+            border-radius: 15px 15px 5px 5px;
+            margin-top: -5px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .icing-drip {
+            position: absolute;
+            top: 0; width: 100%; height: 25px;
+            background: var(--accent);
+            border-radius: 12px 12px 8px 8px;
+            opacity: 0.9;
+        }
+
+        .candle {
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 40px;
+            background: repeating-linear-gradient(45deg, #fff, #fff 5px, var(--accent) 5px, var(--accent) 10px);
+            border-radius: 2px;
+            z-index: 10;
+        }
+
+        .flame {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 26px;
+            background: radial-gradient(circle at 50% 80%, #fff, #ffd700, #ff4500);
+            border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 20px rgba(255, 69, 0, 0.8);
+            animation: flicker 0.6s infinite alternate;
+        }
+
+        /* ================= QUOTES ================= */
+        .quotes-container {
+            padding: 80px 25px 40px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quote-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        /* ================= MEDIA TRACK (2 IMAGES, 1 VIDEO) ================= */
+        .media-track {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 15px;
+            padding: 40px 20px 100px;
+            scrollbar-width: none;
+        }
+
+        .media-track::-webkit-scrollbar { display: none; }
+
+        .media-item {
+            min-width: 85vw;
+            height: 65vh;
+            scroll-snap-align: center;
+            border-radius: 25px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: #000;
+        }
+
+        .media-item img, .media-item video {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+
+        /* ================= ANIMATIONS ================= */
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1) rotate(-1.5deg); opacity: 0.9; }
+            100% { transform: translateX(-50%) scale(1.2) rotate(1.5deg); opacity: 1; }
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .spark {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            border-radius: 50%;
+        }
+
+        footer {
+            padding: 60px;
+            text-align: center;
+            font-size: 0.7rem;
+            opacity: 0.4;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-bg"></div>
+
+    <div class="hero">
+        <h1 class="hbd-text">Happy Birthday</h1>
+        <h2 class="name-banner">Diksha</h2>
+        
+        <div class="cake-stage" onclick="celebrate(event)">
+            <div class="tier-top">
+                <div class="candle">
+                    <div class="flame" id="flame"></div>
+                </div>
+                <div class="icing-drip" style="height: 20px;"></div>
+            </div>
+            <div class="tier-bottom">
+                <div class="icing-drip"></div>
+            </div>
+        </div>
+        
+        <p style="font-size: 0.75rem; letter-spacing: 3px; opacity: 0.6; margin-top: 40px;">
+            TAP THE CAKE FOR BLESSINGS 😎🎇
+        </p>
+    </div>
+
+    <section class="quotes-container">
+        <h2 style="text-align:center; color:var(--accent); font-family:'Playfair Display'; margin-bottom:40px;">Blessed & Inspired</h2>
+        <div class="quote-card"><p>May this birthday mark the beginning of a year filled with clarity, strength, and quiet confidence.</p></div>
+        <div class="quote-card"><p>May your efforts be rewarded, your intentions stay pure, and your path be guided with wisdom.</p></div>
+        <div class="quote-card"><p>May peace surround you, success follow your dedication, and happiness find you in simple moments.</p></div>
+        <div class="quote-card"><p>God bless you with good health, steady growth, and a life that feels meaningful at every step.</p></div>
+    </section>
+
+    <section>
+        <h2 style="text-align:center; color:var(--accent); font-family:'Playfair Display'; margin-bottom:20px;">Moments of Joy</h2>
+        <div class="media-track">
+            <div class="media-item"><img src="image.jpg" alt="Memory One"></div>
+            <div class="media-item"><img src="imgp.jpg" alt="Memory Two"></div>
+            <div class="media-item"><video src="v1.mp4" controls preload="metadata"></video></div>
+        </div>
+    </section>
+
+    <footer>Enjoy you Special Day!👑</footer>
+
+    <script>
+        function celebrate(e) {
+            const f = document.getElementById('flame');
+            if(f) f.style.display = 'none';
+
+            const count = 80;
+            const colors = ['#d4af37', '#ffffff', '#ffd700', '#f1d27b', '#ff4500'];
+
+            for (let i = 0; i < count; i++) {
+                const spark = document.createElement('div');
+                spark.className = 'spark';
+                const size = Math.random() * 6 + 2;
+                spark.style.width = size + 'px';
+                spark.style.height = size + 'px';
+                spark.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                spark.style.left = e.clientX + 'px';
+                spark.style.top = e.clientY + 'px';
+                document.body.appendChild(spark);
+
+                const angle = Math.random() * Math.PI * 2;
+                const dist = Math.random() * 250 + 60;
+                const x = Math.cos(angle) * dist;
+                const y = Math.sin(angle) * dist;
+
+                spark.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                    { transform: `translate(${x}px, ${y}px) scale(0)`, opacity: 0 }
+                ], {
+                    duration: 1200 + Math.random() * 1000,
+                    easing: 'cubic-bezier(0, .9, .57, 1)'
+                }).onfinish = () => spark.remove();
+            }
+        }
+    </script>
+</body>
+</html>
